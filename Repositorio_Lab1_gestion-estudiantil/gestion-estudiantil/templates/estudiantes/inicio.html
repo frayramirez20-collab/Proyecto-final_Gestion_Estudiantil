@@ -1,0 +1,31 @@
+{% extends "estudiantes/base.html" %}
+{% block title %}Estudiantes | Gestión Estudiantil{% endblock %}
+{% block heading %}Estudiantes{% endblock %}
+{% block content %}
+<section class="stats">
+<div class="stat"><span>Estudiantes</span><strong>{{ total_estudiantes }}</strong><small>Registros en el sistema</small></div>
+<div class="stat"><span>Carreras</span><strong>{{ total_carreras }}</strong><small>Oferta académica</small></div>
+<div class="stat"><span>Materias</span><strong>{{ total_materias }}</strong><small>Plan de estudios</small></div>
+<div class="stat"><span>Inscripciones</span><strong>{{ total_inscripciones }}</strong><small>Materias cursadas</small></div>
+<div class="stat"><span>Carnés asignados</span><strong>{{ total_carnets }}</strong><small>Identificadores únicos</small></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Directorio estudiantil</h2><p>Consulta y administra los registros académicos.</p></div><a class="btn primary" href="{% url 'estudiante_crear' %}">＋ Registrar estudiante</a></div>
+<form method="get" class="filters">
+<input type="search" name="q" value="{{ q }}" placeholder="Buscar por nombre, correo o carnet...">
+<select name="carrera"><option value="">Todas las carreras</option>{% for c in carreras %}<option value="{{ c.id }}" {% if carrera_seleccionada == c.id|stringformat:"s" %}selected{% endif %}>{{ c.nombre }}</option>{% endfor %}</select>
+<button class="btn dark" type="submit">Buscar</button><a class="btn light" href="{% url 'inicio' %}">Limpiar</a>
+</form>
+<div class="table-wrap"><table><thead><tr><th>Estudiante</th><th>Correo</th><th>Carrera</th><th>Carnet</th><th>Acciones</th></tr></thead><tbody>
+{% for e in estudiantes %}<tr><td><a class="name-link" href="{% url 'estudiante_detalle' e.pk %}"><strong>{{ e.nombre }} {{ e.apellido }}</strong></a></td><td>{{ e.correo }}</td><td><span class="tag">{{ e.carrera.nombre }}</span></td><td>{% if e.carnet %}{{ e.carnet.codigo }}{% else %}—{% endif %}</td><td class="actions"><a href="{% url 'estudiante_detalle' e.pk %}">Ver notas</a><a href="{% url 'estudiante_editar' e.pk %}">Editar</a><a class="danger-link" href="{% url 'estudiante_eliminar' e.pk %}">Eliminar</a></td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No hay estudiantes que mostrar. Registra el primero para comenzar.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if pagina.paginator.num_pages > 1 %}
+<div class="pagination">
+  {% if pagina.has_previous %}<a class="btn light" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a class="btn light" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ pagina.next_page_number }}">Siguiente →</a>{% endif %}
+</div>
+{% endif %}
+</section>
+{% endblock %}

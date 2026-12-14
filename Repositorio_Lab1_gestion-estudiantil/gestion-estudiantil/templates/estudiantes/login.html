@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión | Gestión Estudiantil</title>
+<link rel="stylesheet" href="{% static 'estudiantes/estilos.css' %}">
+</head>
+<body class="login-body">
+<section class="login-box form-panel">
+  <div class="brand login-brand"><div class="brand-icon">GE</div><div><strong>Gestión Estudiantil</strong><span>Control académico</span></div></div>
+  <h2>Iniciar sesión</h2>
+  <p>Ingresa con tu usuario para continuar.</p>
+  <form method="post" class="data-form">{% csrf_token %}
+    {% if form.errors %}<div class="message error">Usuario o contraseña incorrectos.</div>{% endif %}
+    <div class="field"><label for="{{ form.username.id_for_label }}">Usuario</label>{{ form.username }}</div>
+    <div class="field"><label for="{{ form.password.id_for_label }}">Contraseña</label>{{ form.password }}</div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="form-actions"><button class="btn primary" type="submit">Entrar</button></div>
+  </form>
+</section>
+</body></html>

@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Gestión Estudiantil{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'estudiantes/estilos.css' %}">
+</head>
+<body>
+{% with actual=request.resolver_match.url_name %}
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">GE</div><div><strong>Gestión</strong><span>Estudiantil</span></div></div>
+  <nav>
+    <a href="{% url 'inicio' %}" class="{% if actual == 'inicio' or actual == 'estudiante_detalle' or actual == 'estudiante_crear' or actual == 'estudiante_editar' %}active{% endif %}">▦ &nbsp; Estudiantes</a>
+    <a href="{% url 'carreras_lista' %}" class="{% if actual == 'carreras_lista' %}active{% endif %}">▤ &nbsp; Carreras</a>
+    <a href="{% url 'materias_lista' %}" class="{% if actual == 'materias_lista' %}active{% endif %}">▥ &nbsp; Materias</a>
+    <a href="{% url 'reportes' %}" class="{% if actual == 'reportes' %}active{% endif %}">▨ &nbsp; Reportes</a>
+    {% if user.is_staff %}<a href="/admin/">⚙ &nbsp; Administración</a>{% endif %}
+  </nav>
+  <div class="side-foot">
+    {% if user.is_authenticated %}
+    <span class="user-name">Sesión: {{ user.username }}</span>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="logout">Cerrar sesión</button></form>
+    {% endif %}
+    Sistema académico<br>Tercer Cómputo · 2026
+  </div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">UNIVERSIDAD · CONTROL ACADÉMICO</span><h1>{% block heading %}Panel general{% endblock %}</h1></div><span class="avatar">{{ user.username|slice:":2"|upper }}</span></header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+<footer> Sistema de Gestión Estudiantil · Proyecto académico</footer>
+</main>
+{% endwith %}
+</body></html>

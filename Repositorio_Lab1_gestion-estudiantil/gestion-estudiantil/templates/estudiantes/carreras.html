@@ -1,0 +1,4 @@
+{% extends "estudiantes/base.html" %}
+{% block heading %}Carreras{% endblock %}
+{% block content %}<section class="panel"><div class="panel-head"><div><h2>Oferta académica</h2><p>Administra las carreras disponibles.</p></div><a class="btn primary" href="{% url 'carrera_crear' %}">＋ Nueva carrera</a></div>
+<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Descripción</th><th>Estudiantes</th><th>Materias</th><th>Acciones</th></tr></thead><tbody>{% for c in carreras %}<tr><td><strong>{{ c.nombre }}</strong></td><td>{{ c.descripcion|default:"Sin descripción" }}</td><td>{{ c.total_estudiantes }}</td><td>{{ c.total_materias }}</td><td class="actions"><a href="{% url 'carrera_editar' c.pk %}">Editar</a><a class="danger-link" href="{% url 'carrera_eliminar' c.pk %}">Eliminar</a></td></tr>{% empty %}<tr><td colspan="5" class="empty">Todavía no hay carreras registradas.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

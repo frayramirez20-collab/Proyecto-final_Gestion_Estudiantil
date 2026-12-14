@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+entorno/
+venv/
+staticfiles/
+.vscode/
+.idea/
+# La base de datos db.sqlite3 SÍ se incluye en el repositorio (con datos de demo).

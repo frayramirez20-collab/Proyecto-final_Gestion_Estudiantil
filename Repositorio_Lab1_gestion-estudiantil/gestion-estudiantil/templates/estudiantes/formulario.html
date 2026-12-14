@@ -1,0 +1,10 @@
+{% extends "estudiantes/base.html" %}
+{% block heading %}{{ titulo }}{% endblock %}
+{% block content %}
+<section class="form-panel"><div class="panel-head"><div><h2>{{ titulo }}</h2><p>Completa los campos solicitados.</p></div></div>
+<form method="post" class="data-form">{% csrf_token %}
+{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+{% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+<div class="form-actions"><button class="btn primary" type="submit">Guardar</button><a class="btn light" href="{{ volver_url }}">Cancelar</a></div>
+</form></section>
+{% endblock %}

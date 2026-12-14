@@ -1,0 +1,26 @@
+{% extends "estudiantes/base.html" %}
+{% block title %}Reportes | Gestión Estudiantil{% endblock %}
+{% block heading %}Reportes{% endblock %}
+{% block content %}
+<section class="stats">
+<div class="stat"><span>Promedio general</span><strong>{% if promedio_general is not None %}{{ promedio_general|floatformat:2 }}{% else %}—{% endif %}</strong><small>Todas las notas</small></div>
+<div class="stat"><span>Aprobadas</span><strong>{{ total_aprobadas }}</strong><small>Nota ≥ 6.00</small></div>
+<div class="stat"><span>Reprobadas</span><strong>{{ total_reprobadas }}</strong><small>Nota &lt; 6.00</small></div>
+<div class="stat"><span>Pendientes</span><strong>{{ total_pendientes }}</strong><small>Sin nota</small></div>
+</section>
+<section class="panel stats-spaced">
+<div class="panel-head"><div><h2>Exportar datos</h2><p>Descarga archivos CSV que se abren en Excel.</p></div><div class="export-btns"><a class="btn dark" href="{% url 'exportar_estudiantes_csv' %}">⇩ Estudiantes (CSV)</a><a class="btn dark" href="{% url 'exportar_notas_csv' %}">⇩ Notas (CSV)</a></div></div>
+</section>
+<section class="panel stats-spaced">
+<div class="panel-head"><div><h2>Resumen por carrera</h2><p>Estudiantes y promedio de notas.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Carrera</th><th>Estudiantes</th><th>Promedio</th></tr></thead><tbody>{% for c in por_carrera %}<tr><td><strong>{{ c.nombre }}</strong></td><td>{{ c.total_estudiantes }}</td><td>{% if c.promedio is not None %}{{ c.promedio|floatformat:2 }}{% else %}—{% endif %}</td></tr>{% empty %}<tr><td colspan="3" class="empty">Sin datos.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="panel stats-spaced">
+<div class="panel-head"><div><h2>Rendimiento por materia</h2><p>Solo materias con inscripciones.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Materia</th><th>Carrera</th><th>Inscritos</th><th>Aprobados</th><th>Promedio</th></tr></thead><tbody>{% for m in por_materia %}<tr><td><strong>{{ m.codigo }}</strong> · {{ m.nombre }}</td><td><span class="tag">{{ m.carrera.nombre }}</span></td><td>{{ m.inscritos }}</td><td>{{ m.aprobados }}</td><td>{% if m.promedio is not None %}{{ m.promedio|floatformat:2 }}{% else %}—{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="empty">Sin inscripciones todavía.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="panel stats-spaced">
+<div class="panel-head"><div><h2>Mejores promedios</h2><p>Top 5 de estudiantes.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Estudiante</th><th>Carrera</th><th>Promedio</th></tr></thead><tbody>{% for e in mejores %}<tr><td>{{ forloop.counter }}</td><td><a class="name-link" href="{% url 'estudiante_detalle' e.pk %}"><strong>{{ e }}</strong></a></td><td><span class="tag">{{ e.carrera.nombre }}</span></td><td>{{ e.promedio|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="4" class="empty">Aún no hay notas registradas.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}
