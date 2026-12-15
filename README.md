@@ -1,16 +1,20 @@
-<p align="center"><img src="assets/logo.png" alt="Logo del Sistema de Gestión Estudiantil" width="150"></p>
+<!-- TODO: colocar aquí el logo del proyecto (ej: assets/logo.png) -->
+<p align="center"><img src="assets/logo.png" alt="Logo del proyecto" width="150"></p>
 
 # Sistema de Gestión Estudiantil
 
 Aplicación web académica para administrar estudiantes, carreras, materias, inscripciones y notas, con reportes y exportación a CSV.
 
 ## Integrantes
+<!-- TODO: completar los carnets -->
 | Nombre | Carnet |
 |---|---|
-| Fray Stid Ramirez Ordoñez | SMSS021824 |
+| Fray Stid Ramirez Ordoñez | _pendiente_ |
+| Victor Ismael Garcia Ferman | _pendiente_ |
+| _(agregar integrante)_ | _pendiente_ |
 
 ## Descripción
-Resuelve el problema de llevar el control académico de los estudiantes de forma dispersa en papel u hojas de cálculo: permite registrar estudiantes con su carnet único, asignarles materias de su carrera por ciclo, registrar sus notas y consultar su promedio y estado (aprobada, reprobada o pendiente).
+Resuelve el problema de llevar el control académico de los estudiantes en hojas sueltas: permite registrar estudiantes con su carnet único, asignarles materias de su carrera por ciclo, registrar sus notas y consultar su promedio y estado (aprobada, reprobada o pendiente).
 
 ## Funcionalidades
 - **Inicio de sesión**: todas las pantallas requieren usuario y contraseña.
@@ -37,7 +41,7 @@ Las dependencias están en `requirements.txt`.
 **Windows (CMD o PowerShell)**
 ```bash
 git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
+cd REPOSITORIO/GestionEstudiantil
 python -m venv entorno
 entorno\Scripts\activate
 pip install -r requirements.txt
@@ -47,7 +51,7 @@ python manage.py runserver
 **Linux / macOS**
 ```bash
 git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
+cd REPOSITORIO/GestionEstudiantil
 python3 -m venv entorno
 source entorno/bin/activate
 pip install -r requirements.txt
@@ -78,18 +82,12 @@ python manage.py test
 ```
 Ejecuta 32 pruebas (acceso con login, CRUD, validaciones, inscripciones, notas, reportes y CSV).
 
-## Documentación
-- [`docs/Laboratorio1_GestionEstudiantil.pdf`](docs/Laboratorio1_GestionEstudiantil.pdf): problema, objetivos, delimitación, tecnologías y requerimientos.
-- [`docs/Laboratorio2_Documentacion_GestionEstudiantil.pdf`](docs/Laboratorio2_Documentacion_GestionEstudiantil.pdf): funcionalidades implementadas y anexos con capturas de pantalla.
-
 ## Estructura del proyecto
 ```
-gestion-estudiantil/
+GestionEstudiantil/
 ├── manage.py
 ├── requirements.txt
 ├── db.sqlite3                 # base de datos con datos de demo
-├── assets/logo.png            # logo del proyecto
-├── docs/                      # documentos PDF de las entregas
 ├── config/                    # configuración (settings, urls)
 ├── estudiantes/               # aplicación principal
 │   ├── models.py              # Carrera, Estudiante, Carnet, Materia, Inscripcion

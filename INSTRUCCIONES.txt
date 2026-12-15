@@ -1,0 +1,13 @@
+SISTEMA DE GESTIÓN ESTUDIANTIL - GUÍA RÁPIDA
+
+1. Descomprimir el ZIP y abrir una terminal dentro de la carpeta GestionEstudiantil.
+2. Ejecutar (Windows):
+     python -m venv entorno
+     entorno\Scripts\activate
+     pip install -r requirements.txt
+     python manage.py runserver
+   (Linux/Mac: python3 -m venv entorno  y  source entorno/bin/activate)
+3. Abrir http://127.0.0.1:8000/ e iniciar sesión con:  admin / admin12345
+   (La base db.sqlite3 ya viene con datos de demo; no hace falta migrar.)
+4. Recorrer: Estudiantes -> Ver notas -> Inscribir materia -> Poner nota; Carreras; Materias; Reportes.
+5. Pruebas automáticas: python manage.py test
