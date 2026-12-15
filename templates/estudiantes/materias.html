@@ -1,0 +1,8 @@
+{% extends "estudiantes/base.html" %}
+{% block heading %}Materias{% endblock %}
+{% block content %}<section class="panel"><div class="panel-head"><div><h2>Plan de estudios</h2><p>Materias disponibles por carrera.</p></div><a class="btn primary" href="{% url 'materia_crear' %}">＋ Nueva materia</a></div>
+<form method="get" class="filters">
+<select name="carrera"><option value="">Todas las carreras</option>{% for c in carreras %}<option value="{{ c.id }}" {% if carrera_seleccionada == c.id|stringformat:"s" %}selected{% endif %}>{{ c.nombre }}</option>{% endfor %}</select>
+<button class="btn dark" type="submit">Filtrar</button><a class="btn light" href="{% url 'materias_lista' %}">Limpiar</a>
+</form>
+<div class="table-wrap"><table><thead><tr><th>Código</th><th>Materia</th><th>Carrera</th><th>UV</th><th>Inscritos</th><th>Acciones</th></tr></thead><tbody>{% for m in materias %}<tr><td><strong>{{ m.codigo }}</strong></td><td>{{ m.nombre }}</td><td><span class="tag">{{ m.carrera.nombre }}</span></td><td>{{ m.unidades_valorativas }}</td><td>{{ m.total_inscritos }}</td><td class="actions"><a href="{% url 'materia_editar' m.pk %}">Editar</a><a class="danger-link" href="{% url 'materia_eliminar' m.pk %}">Eliminar</a></td></tr>{% empty %}<tr><td colspan="6" class="empty">Todavía no hay materias registradas.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

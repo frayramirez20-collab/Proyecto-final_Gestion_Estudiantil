@@ -1,0 +1,21 @@
+{% extends "estudiantes/base.html" %}
+{% block title %}{{ estudiante }} | Gestión Estudiantil{% endblock %}
+{% block heading %}Expediente académico{% endblock %}
+{% block content %}
+<section class="panel">
+<div class="panel-head"><div><h2>{{ estudiante.nombre }} {{ estudiante.apellido }}</h2><p>{{ estudiante.correo }} · <span class="tag">{{ estudiante.carrera.nombre }}</span> · Carnet: {% if estudiante.carnet %}{{ estudiante.carnet.codigo }}{% else %}—{% endif %}</p></div><a class="btn light" href="{% url 'inicio' %}">← Volver</a></div>
+</section>
+<section class="stats stats-spaced">
+<div class="stat"><span>Promedio</span><strong>{% if promedio is not None %}{{ promedio|floatformat:2 }}{% else %}—{% endif %}</strong><small>Solo materias con nota</small></div>
+<div class="stat"><span>Aprobadas</span><strong>{{ aprobadas }}</strong><small>Nota mínima 6.00</small></div>
+<div class="stat"><span>Reprobadas</span><strong>{{ reprobadas }}</strong><small>Nota menor a 6.00</small></div>
+<div class="stat"><span>Pendientes</span><strong>{{ pendientes }}</strong><small>Sin nota aún</small></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Historial de materias</h2><p>Inscripciones y notas por ciclo.</p></div><a class="btn primary" href="{% url 'inscripcion_crear' estudiante.pk %}">＋ Inscribir materia</a></div>
+<div class="table-wrap"><table><thead><tr><th>Ciclo</th><th>Materia</th><th>UV</th><th>Nota</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for i in inscripciones %}<tr><td>{{ i.ciclo }}</td><td><strong>{{ i.materia.codigo }}</strong> · {{ i.materia.nombre }}</td><td>{{ i.materia.unidades_valorativas }}</td><td>{% if i.nota is not None %}{{ i.nota }}{% else %}—{% endif %}</td><td><span class="tag estado-{{ i.estado|lower }}">{{ i.estado }}</span></td><td class="actions"><a href="{% url 'inscripcion_editar' i.pk %}">Poner nota</a><a class="danger-link" href="{% url 'inscripcion_eliminar' i.pk %}">Quitar</a></td></tr>
+{% empty %}<tr><td colspan="6" class="empty">Este estudiante aún no tiene materias inscritas.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endblock %}
